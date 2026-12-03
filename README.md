@@ -26,58 +26,47 @@ For venture, reach me at ash@aal.vc 🤗
 
 ## Repositories
 
-__Four Engines, One C ABI__
+__Four Single-Node "Engines"__ for IO-bound workloads:
 
-- __[USearch](https://github.com/unum-cloud/USearch)__ - one proximity graph for vector search, sparse products & attention, across RAM, VRAM & NVMe, over dense vectors, sequences, 3D shapes & geospatial sets.
-  The search engine inside ClickHouse, DuckDB, YugabyteDB, TiDB, ScyllaDB & other databases.
-- __[UStore](https://github.com/unum-cloud/UStore)__ - an embedded transactional database for blobs, documents & graphs that commit together with USearch, with kernel-bypass NVMe through io_uring & SPDK and GPU-accelerated compaction.
-- __[UCall](https://github.com/unum-cloud/UCall)__ - a low-latency client-server engine built around Noise, io_uring & SIMD, with synchronous handlers and server-side batching, from C and C++ to Python, Rust, Go & Mojo.
-- __[UForm](https://github.com/unum-cloud/UForm)__ - distributed training & inference for multimodal perception: one byte-level encoder for text, images, video & audio, trained without a tokenizer, codec or PyTorch.
+- __[USearch](https://github.com/unum-cloud/USearch)__ uses one proximity graph for search, sparse products, and attention over dense vectors, sequences, 3D shapes, and geospatial sets across RAM, VRAM, and NVMe.
+- __[UStore](https://github.com/unum-cloud/UStore)__ is an embedded database that commits blobs, documents, graphs, and USearch index updates in the same transaction, with kernel-bypass NVMe I/O and GPU-accelerated compaction.
+- __[UCall](https://github.com/unum-cloud/UCall)__ keeps HTTP handlers synchronous while `io_uring` overlaps network I/O, with Noise for secure transport, SIMD for parsing, and server-side batching for GPU inference and database queries.
+- __[UForm](https://github.com/unum-cloud/UForm)__ uses custom CUDA kernels to train and serve a shared byte-level encoder for text, images, video, and audio across GPUs without depending on PyTorch.
 
-__Four Libraries Beneath Them__
+__Four Primitives "Libraries"__ with goofy names, providing the low-level kernels for the higher-level projects above:
 
-- __[NumKong](https://github.com/ashvardanian/NumKong)__ - the successor to SimSIMD: mixed-precision math, linear algebra & retrieval kernels from 4-bit integers to 128-bit complex numbers, for x86, Arm, RISC-V, LoongArch, Power & WebAssembly.
-- __[StringZilla](https://github.com/ashvardanian/StringZilla)__ - SIMD, SWAR & GPU kernels for strings: search, hashing, sorting, edit distances, UTF-8 segmentation & ciphers, with a [CLI](https://github.com/ashvardanian/StringZilla-CLI) on top.
-- __[ForkUnion](https://github.com/ashvardanian/ForkUnion)__ - a NUMA-aware fork-join thread pool with no allocations, syscalls, CAS loops or false sharing on the hot path, for C++, C, Rust, Zig & Mojo.
-- __[SmashTable](https://github.com/ashvardanian/SmashTable)__ - transactions across containers: one update spans several maps, sets & indexes, GPU-capable atomic hash tables included.
+- __[NumKong](https://github.com/ashvardanian/NumKong)__ 🦍, formerly SimSIMD, provides kernels for mixed-precision math, linear algebra, and retrieval, covering types from 4-bit integers to 128-bit complex numbers on CPUs and in WebAssembly.
+- __[StringZilla](https://github.com/ashvardanian/StringZilla)__ 🦖 accelerates exact and fuzzy search, hashing, sorting, edit distance, and UTF-8 segmentation with SIMD, SWAR, and GPU kernels, with shell commands in [StringZilla-CLI](https://github.com/ashvardanian/StringZilla-CLI).
+- __[ForkUnion](https://github.com/ashvardanian/ForkUnion)__ 🍴 is a NUMA-aware fork-join pool for tight parallel loops in C++, C, Rust, Zig, and Mojo that dispatches work without heap allocations, syscalls, CAS loops, or false sharing.
+- __[SmashTable](https://github.com/ashvardanian/SmashTable)__ 💥 lets C++ and Python programs commit a single update across maps, sets, and indexes by checking that every container can commit before any of them writes.
 
-They ship inside open-source databases like [ClickHouse](https://github.com/ClickHouse/ClickHouse), [DuckDB](https://github.com/duckdb/duckdb), [YugabyteDB](https://github.com/yugabyte/yugabyte-db), [TiDB](https://github.com/pingcap/tidb), [ScyllaDB](https://github.com/scylladb/scylladb), [MatrixOne](https://github.com/matrixorigin/matrixone), [Datalevin](https://github.com/datalevin/datalevin), [DragonflyDB](https://github.com/dragonflydb/dragonfly), [Memgraph](https://github.com/memgraph), [Vald](https://github.com/vdaas/vald), [Turso](https://github.com/tursodatabase/turso) & [Chroma](https://github.com/chroma-core/chroma), LLM toolchains like [LangChain](https://github.com/langchain-ai/langchain), [LlamaIndex](https://github.com/run-llama/semtools), [Microsoft Semantic Kernel](https://github.com/microsoft/semantic-kernel), [Nomic GPT4All](https://github.com/nomic-ai/gpt4all) & [Surf](https://github.com/deta/surf), and many less "open" systems: the backends of major AI labs, government intelligence agencies, hyperscale clouds, Fortune 500 companies, and iOS & Android apps with hundreds of millions of users.
+Some of those eight projects above - ship in open-source databases like [ClickHouse](https://github.com/ClickHouse/ClickHouse), [DuckDB](https://github.com/duckdb/duckdb), [YugabyteDB](https://github.com/yugabyte/yugabyte-db), [TiDB](https://github.com/pingcap/tidb), [ScyllaDB](https://github.com/scylladb/scylladb), [MatrixOne](https://github.com/matrixorigin/matrixone), [Datalevin](https://github.com/datalevin/datalevin), [DragonflyDB](https://github.com/dragonflydb/dragonfly), [Memgraph](https://github.com/memgraph), [Vald](https://github.com/vdaas/vald), [Turso](https://github.com/tursodatabase/turso) & [Chroma](https://github.com/chroma-core/chroma), LLM toolchains like [LangChain](https://github.com/langchain-ai/langchain), [LlamaIndex](https://github.com/run-llama/semtools), [Microsoft Semantic Kernel](https://github.com/microsoft/semantic-kernel), [Nomic GPT4All](https://github.com/nomic-ai/gpt4all) & [Surf](https://github.com/deta/surf), and many less "open" systems: the backends of major AI labs, government intelligence agencies, hyperscale clouds, Fortune 500 companies, and iOS & Android apps with hundreds of millions of users.
 
-__Open Formats & Datasets__
+__Other Projects__ include datasets, benchmarks, tutorials, and GPU-accelerated tools for life sciences:
 
-- [SafeGraphs](https://github.com/safegraphs/SafeGraphs) - the SafeTensors of graphs: one memory-mappable format to exchange search indexes between CPUs, GPUs & machines
-- [USearchMolecules](https://github.com/unum-science/USearchMolecules) - an open, searchable atlas of small molecules, proteins & antibodies, with fingerprints, sequences & 3D shapes, free on AWS
-- [SpaceV](https://github.com/ashvardanian/SpaceV) - 1 billion vectors from Microsoft SpaceV, extended for usability
-
-__Science on GPUs__
-
-- [AffineGaps](https://github.com/unum-science/AffineGaps) - exact biosequence alignment & folding on GPUs, with traceback
-- [SmallField](https://github.com/unum-science/SmallField) - small-molecule 3D conformers from SMILES, one CUDA warp per molecule
-- [ScalingElections](https://github.com/ashvardanian/ScalingElections) - Condorcet voting at GPU speed in CUDA & Mojo
-- [ScalingContrasts](https://github.com/ashvardanian/ScalingContrasts) - NVLink & RDMA primitives for scaled-up contrastive learning
-
-__Benchmarks Against the Alternatives__
-
-- [RetriEval](https://github.com/ashvardanian/RetriEval) - vector search engines head to head on billion-scale datasets, from USearch, FAISS & cuVS to Qdrant, Weaviate, LanceDB & Redis
-- [CrudEval](https://github.com/ashvardanian/CrudEval) - create, read, update & delete at hardware speeds, the Rust successor to UCSB & YCSB
-- [TablEval](https://github.com/ashvardanian/TablEval) - analytics over billions of rows, from DuckDB, DataFusion & Polars to ClickHouse, PostgreSQL & cuDF
-- [ServEval](https://github.com/ashvardanian/ServEval) - serving at agentic scale: UCall against axum, actix-web, tonic, FastAPI, Ray Serve & gRPC
-- [NumWars](https://github.com/ashvardanian/NumWars) - NumKong against the best Rust & Python BLAS libraries
-- [StringWars](https://github.com/ashvardanian/StringWars) - StringZilla against the best Rust & Python string libraries, on CPUs & GPUs
-- [HashEvals](https://github.com/ashvardanian/HashEvals) - avalanche & differential tests for string hash functions
-- [ParallelReductionsBenchmark](https://github.com/ashvardanian/ParallelReductionsBenchmark) - summing numbers fast in CUDA, OpenCL, Metal, OpenMP, TBB, AVX-512 & Rust
-
-__Tutorials & Small Tools__
-
-- [less_slow.cpp](https://github.com/ashvardanian/less_slow.cpp) - a performance-oriented mindset for C++, CUDA, PTX & assembly, also in [Rust](https://github.com/ashvardanian/less_slow.rs) & [Python](https://github.com/ashvardanian/less_slow.py)
-- [FatWheels](https://github.com/ashvardanian/FatWheels) - a starter kit for fat Python wheels: CPU kernels multi-versioned for AVX2, SVE & RVV, plus CUDA & ROCm, from one source
-- [FasterFASTA](https://github.com/unum-science/FasterFASTA) - a CLI to parse, sort, deduplicate & transliterate FASTA & FASTQ files
-- [StringTape](https://github.com/ashvardanian/StringTape) - Arrow-compatible tapes for space-efficient string arrays in Rust
-- [JsonTape](https://github.com/ashvardanian/JsonTape) - an allocator-aware JSON & JSON5 parser in Rust
-- [LibSee](https://github.com/ashvardanian/LibSee) - profiling LibC calls with `LD_PRELOAD` tricks
-- [JaccardIndex](https://github.com/ashvardanian/JaccardIndex) - bit-level Jaccard & population counts with Harley-Seal adders & lookups
-- [SwiftSemanticSearch](https://github.com/ashvardanian/SwiftSemanticSearch) - on-device text-to-image search with USearch & UForm on iOS
-- [NetworkXternal](https://github.com/ashvardanian/NetworkXternal) - NetworkX-like Python over Postgres, SQLite, MongoDB & Neo4J
+- [SafeGraphs](https://github.com/safegraphs/SafeGraphs) stores graph indexes in a memory-mappable format for exchange across devices.
+- [USearchMolecules](https://github.com/unum-science/USearchMolecules) is an open atlas of molecules, proteins, and antibodies for similarity search.
+- [AffineGaps](https://github.com/unum-science/AffineGaps) runs exact sequence alignment and RNA folding on GPUs, including traceback.
+- [SmallField](https://github.com/unum-science/SmallField) generates 3D conformers from SMILES, one CUDA warp per molecule.
+- [ScalingElections](https://github.com/ashvardanian/ScalingElections) parallelizes Condorcet voting methods in CUDA and Mojo.
+- [ScalingContrasts](https://github.com/ashvardanian/ScalingContrasts) provides NVLink and RDMA primitives for distributed contrastive training.
+- [RetriEval](https://github.com/ashvardanian/RetriEval) benchmarks billion-scale vector search against exact ground truth.
+- [CrudEval](https://github.com/ashvardanian/CrudEval) compares CRUD performance across key-value, document, and graph stores.
+- [TablEval](https://github.com/ashvardanian/TablEval) benchmarks analytics engines on the same Parquet datasets.
+- [ServEval](https://github.com/ashvardanian/ServEval) benchmarks serving frameworks from loopback to multi-NIC traffic.
+- [NumWars](https://github.com/ashvardanian/NumWars) compares mixed-precision numerical libraries in Rust and Python.
+- [StringWars](https://github.com/ashvardanian/StringWars) benchmarks CPU and GPU text processing in Rust and Python.
+- [HashEvals](https://github.com/ashvardanian/HashEvals) tests hash functions for avalanche, collisions, and distribution skew.
+- [ParallelReductionsBenchmark](https://github.com/ashvardanian/ParallelReductionsBenchmark) compares CPU and GPU reductions across languages.
+- [Less Slow](https://github.com/ashvardanian/less_slow.cpp) measures what abstractions cost in C++, [Rust](https://github.com/ashvardanian/less_slow.rs), and [Python](https://github.com/ashvardanian/less_slow.py).
+- [FatWheels](https://github.com/ashvardanian/FatWheels) shows how to package multiple SIMD generations and GPU backends together.
+- [FasterFASTA](https://github.com/unum-science/FasterFASTA) processes compressed FASTA and FASTQ in parallel with SIMD.
+- [StringTape](https://github.com/ashvardanian/StringTape) packs strings into contiguous tapes or indexes them in shared buffers.
+- [JsonTape](https://github.com/ashvardanian/JsonTape) parses JSON and JSON5 in Rust using caller-chosen allocators.
+- [LibSee](https://github.com/ashvardanian/LibSee) profiles and fuzzes libc calls through `LD_PRELOAD`.
+- [JaccardIndex](https://github.com/ashvardanian/JaccardIndex) benchmarks Jaccard similarity and population counts on packed bits.
+- [SwiftSemanticSearch](https://github.com/ashvardanian/SwiftSemanticSearch) searches live camera frames on-device by text or image.
+- [NetworkXternal](https://github.com/ashvardanian/NetworkXternal) lets NetworkX-style graphs outgrow RAM by storing them in databases.
 
 ## Materials
 
